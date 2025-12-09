@@ -1,0 +1,1395 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronRight, ChevronDown, Check, BookOpen, Moon, Sun } from 'lucide-react';
+
+const CourseSidebar = () => {
+  const [darkMode, setDarkMode] = useState(() => {
+    // Check local storage or system preference
+    const saved = localStorage.getItem('darkMode');
+    if (saved !== null) {
+      return JSON.parse(saved);
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+  
+  const [modules, setModules] = useState([
+    {
+        
+      id: 1,
+      title: "3.1. Protecting Your Devices and Network",
+      expanded: true,
+      topics: [
+        { 
+          id: 1, 
+          title: "3.1.1 What Do You Think?", 
+          completed: false, 
+          content: {
+            main: "Introduction to device protection and network security. Understanding the importance of securing your personal devices and home network from potential threats and vulnerabilities.",
+            sections: [
+              {
+                title: "Why Security Matters",
+                content: "Every device connected to the internet represents a potential entry point for cyber threats. Understanding these risks is the first step toward building effective digital defenses."
+              },
+              {
+                title: "Common Misconceptions",
+                content: "Many people believe 'I have nothing worth stealing' or 'My device has built-in security.' These assumptions can leave you vulnerable to attacks that target personal information, financial data, or even use your device for illegal activities."
+              }
+            ]
+          }
+        },
+        { 
+          id: 2, 
+          title: "3.1.2 Protecting Your Computing Devices", 
+          completed: false, 
+          content: {
+            main: "Learn about antivirus software, firewalls, and regular updates. Discover how to keep your computers, laptops, and mobile devices safe from malware and other security threats.",
+            sections: [
+              {
+                title: "Essential Security Software",
+                content: "Modern antivirus solutions provide real-time protection against malware, ransomware, and phishing attempts. Look for solutions that offer behavioral analysis and cloud-based threat intelligence."
+              },
+              {
+                title: "Firewall Configuration",
+                content: "Firewalls act as gatekeepers between your device and the internet. Learn to configure both software and hardware firewalls to block unauthorized access while allowing legitimate traffic."
+              },
+              {
+                title: "Update Management",
+                content: "Regular updates patch security vulnerabilities. Enable automatic updates for your operating system and critical applications to ensure you're protected against known threats."
+              }
+            ]
+          }
+        },
+        { 
+          id: 3, 
+          title: "3.1.3 Wireless Network Security at Home", 
+          completed: false, 
+          content: {
+            main: "Securing your home Wi-Fi network with strong encryption. Understanding WPA3, password protection, and how to configure your router for maximum security.",
+            sections: [
+              {
+                title: "Router Security Basics",
+                content: "Change default admin credentials, disable remote management, and regularly update your router's firmware. These simple steps prevent unauthorized access to your network settings."
+              },
+              {
+                title: "Encryption Standards",
+                content: "WPA3 is the latest security standard, providing stronger encryption and protection against brute-force attacks. If your router doesn't support WPA3, use WPA2 with a strong password."
+              },
+              {
+                title: "Network Segmentation",
+                content: "Create separate networks for guests and IoT devices. This limits potential damage if one device is compromised and protects your main devices from unauthorized access."
+              }
+            ]
+          }
+        },
+        { 
+          id: 4, 
+          title: "3.1.4 Public Wi-Fi Risks", 
+          completed: false, 
+          content: {
+            main: "Understanding the dangers of using public Wi-Fi networks. Learn about man-in-the-middle attacks and how to protect your data when using public internet connections.",
+            sections: [
+              {
+                title: "Common Public Wi-Fi Threats",
+                content: "Hackers can set up rogue access points with legitimate-sounding names, intercept unencrypted data, or use packet sniffing tools to capture sensitive information transmitted over public networks."
+              },
+              {
+                title: "Protective Measures",
+                content: "Always verify the official network name with establishment staff, use a VPN to encrypt your connection, and avoid accessing sensitive accounts or conducting financial transactions on public Wi-Fi."
+              },
+              {
+                title: "Mobile Data Alternative",
+                content: "When possible, use your mobile phone's hotspot instead of public Wi-Fi. Cellular connections are generally more secure than open wireless networks in public spaces."
+              }
+            ]
+          }
+        },
+        { 
+          id: 5, 
+          title: "3.1.5 Password Security", 
+          completed: false, 
+          content: {
+            main: "Best practices for creating and managing secure passwords. Understanding password complexity requirements and the importance of unique passwords for different accounts.",
+            sections: [
+              {
+                title: "The Problem with Password Reuse",
+                content: "Using the same password across multiple accounts creates a domino effect - if one service is breached, all your accounts become vulnerable. Unique passwords for each account contain potential damage."
+              },
+              {
+                title: "Password Complexity vs. Length",
+                content: "While complexity is important, length is increasingly recognized as more crucial for security. A longer password with common words can be more secure than a short, complex one."
+              }
+            ]
+          }
+        },
+        { 
+          id: 6, 
+          title: "3.1.6 A Strong Password", 
+          completed: false, 
+          content: {
+            main: "Characteristics of strong passwords and how to create them. Learn about password length, complexity, and avoiding common mistakes that make passwords vulnerable.",
+            sections: [
+              {
+                title: "Essential Characteristics",
+                content: "Strong passwords should be at least 12 characters long, include uppercase and lowercase letters, numbers, and symbols. Avoid dictionary words, personal information, and predictable patterns."
+              },
+              {
+                title: "Creating Memorable Strong Passwords",
+                content: "Use the first letters of a memorable sentence or phrase, substituting numbers and symbols for some letters. For example: 'I love to eat pizza on Friday nights!' becomes 'Il2epoFn!'"
+              }
+            ]
+          }
+        },
+        { 
+          id: 7, 
+          title: "3.1.7 Using a Passphrase", 
+          completed: false, 
+          content: {
+            main: "The benefits of using passphrases over traditional passwords. Discover how to create memorable yet secure passphrases using multiple words and creative combinations.",
+            sections: [
+              {
+                title: "Why Passphrases Work",
+                content: "Passphrases combine multiple random words, creating longer credentials that are easier to remember but harder to crack through brute-force attacks. 'CorrectHorseBatteryStaple' is much stronger than 'Tr0ub4dor&3'."
+              },
+              {
+                title: "Creating Effective Passphrases",
+                content: "Choose 4-6 unrelated words, mix in some capitalization and numbers if required by the system. Avoid common phrases or quotes that might be in cracking dictionaries."
+              }
+            ]
+          }
+        },
+        { 
+          id: 8, 
+          title: "3.1.8 Password Guidelines", 
+          completed: false, 
+          content: {
+            main: "Industry standards and recommendations for password management. Learn about password rotation, storage solutions, and multi-factor authentication implementation.",
+            sections: [
+              {
+                title: "Modern Password Policies",
+                content: "The National Institute of Standards and Technology (NIST) now recommends against frequent password changes unless compromise is suspected. Focus instead on creating strong, unique passwords and using multi-factor authentication."
+              },
+              {
+                title: "Password Managers",
+                content: "Password managers generate, store, and autofill complex passwords across your devices. They encrypt your password database with a single master password, reducing the burden of remembering multiple credentials."
+              }
+            ]
+          }
+        },
+        { 
+          id: 9, 
+          title: "3.1.9 Password Check", 
+          completed: false, 
+          content: {
+            main: "Tools and techniques for testing password strength. Understanding how to evaluate your existing passwords and improve your overall password security posture.",
+            sections: [
+              {
+                title: "Password Strength Evaluation",
+                content: "Use online tools like HaveIBeenPwned to check if your passwords have been exposed in data breaches. Many password managers include built-in security audits that identify weak, reused, or compromised passwords."
+              },
+              {
+                title: "Continuous Improvement",
+                content: "Regularly audit your passwords, starting with your most critical accounts (email, banking, social media). Enable multi-factor authentication wherever available as an additional security layer."
+              }
+            ]
+          }
+        }
+      ],
+      test: {
+        title: "Module 3.1 Assessment - Device and Network Protection",
+        questions: [
+          {
+            id: 1,
+            question: "What is the primary purpose of a firewall?",
+            options: [
+              "To protect against viruses",
+              "To block unauthorized network access",
+              "To encrypt data",
+              "To backup files"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 2,
+            question: "Which Wi-Fi security protocol is currently considered the most secure?",
+            options: [
+              "WEP",
+              "WPA",
+              "WPA2",
+              "WPA3"
+            ],
+            correctAnswer: 3
+          },
+          {
+            id: 3,
+            question: "What should you avoid when using public Wi-Fi?",
+            options: [
+              "Checking email",
+              "Online banking",
+              "Reading news",
+              "Social media"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 4,
+            question: "How often should you update your software and operating system?",
+            options: [
+              "Once a year",
+              "Only when problems occur",
+              "When automatic updates prompt you",
+              "Every 5 years"
+            ],
+            correctAnswer: 2
+          },
+          {
+            id: 5,
+            question: "What is the recommended minimum length for a strong password?",
+            options: [
+              "6 characters",
+              "8 characters",
+              "12 characters",
+              "16 characters"
+            ],
+            correctAnswer: 2
+          }
+        ]
+      }
+    },
+    {
+      id: 2,
+      title: "3.2. Data Maintenance",
+      expanded: false,
+      topics: [
+        { 
+          id: 10, 
+          title: "3.2.1 Data Backup", 
+          completed: false, 
+          content: {
+            main: "Importance of regular data backups and backup strategies. Learn about the 3-2-1 backup rule and different backup solutions for personal and professional use.",
+            sections: [
+              {
+                title: "The 3-2-1 Backup Strategy",
+                content: "Maintain 3 copies of your data, on 2 different media types, with 1 copy stored offsite. This approach protects against device failure, local disasters, and media-specific risks."
+              },
+              {
+                title: "Automated Backup Solutions",
+                content: "Set up automatic backups to avoid human error and ensure consistency. Cloud services, external hard drives, and network-attached storage all offer automated scheduling options."
+              }
+            ]
+          }
+        },
+        { 
+          id: 11, 
+          title: "3.2.2 Data Storage", 
+          completed: false, 
+          content: {
+            main: "Different storage options: cloud, local, and hybrid solutions. Understanding the pros and cons of various storage methods and choosing the right solution.",
+            sections: [
+              {
+                title: "Cloud Storage Considerations",
+                content: "Cloud storage offers accessibility and redundancy but requires trust in third-party security. Evaluate providers based on encryption standards, data center security, and privacy policies."
+              },
+              {
+                title: "Local Storage Options",
+                content: "External hard drives, SSDs, and NAS devices provide physical control over your data. However, they're vulnerable to local disasters and require manual management for redundancy."
+              }
+            ]
+          }
+        },
+        { 
+          id: 12, 
+          title: "3.2.3 Data Archiving", 
+          completed: false, 
+          content: {
+            main: "Long-term data preservation and archiving best practices. Learn about data lifecycle management and compliance requirements for data retention.",
+            sections: [
+              {
+                title: "Archiving vs. Backup",
+                content: "While backups protect against data loss, archives preserve data for long-term retention and compliance. Archives typically contain data that's no longer actively used but must be preserved."
+              },
+              {
+                title: "Digital Preservation",
+                content: "Consider format obsolescence when archiving data. Use open, standardized formats and periodically migrate data to current storage media to ensure long-term accessibility."
+              }
+            ]
+          }
+        },
+        { 
+          id: 13, 
+          title: "3.2.4 Data Deletion", 
+          completed: false, 
+          content: {
+            main: "Secure methods for permanently deleting sensitive data. Understanding data remnants and how to properly sanitize storage devices.",
+            sections: [
+              {
+                title: "Beyond Simple Deletion",
+                content: "Deleting files normally only removes pointers to the data, not the data itself. Use secure erase tools that overwrite storage space multiple times to prevent data recovery."
+              },
+              {
+                title: "Device Disposal",
+                content: "Before selling, donating, or recycling devices, use dedicated software to wipe all data. For highly sensitive information, consider physical destruction of storage media."
+              }
+            ]
+          }
+        },
+        { 
+          id: 14, 
+          title: "3.2.5 Data Recovery", 
+          completed: false, 
+          content: {
+            main: "Techniques and tools for recovering lost or corrupted data. Learn about recovery software, professional services, and prevention strategies.",
+            sections: [
+              {
+                title: "Immediate Actions",
+                content: "If you accidentally delete files, stop using the device immediately to prevent overwriting. The longer you wait and the more you use the device, the lower your chances of successful recovery."
+              },
+              {
+                title: "Professional Recovery Services",
+                content: "For physically damaged drives or critical data loss, professional services can often recover data in cleanroom environments. These services can be expensive but are sometimes the only option."
+              }
+            ]
+          }
+        }
+      ],
+      test: {
+        title: "Module 3.2 Assessment - Data Maintenance",
+        questions: [
+          {
+            id: 1,
+            question: "What does the 3-2-1 backup rule recommend?",
+            options: [
+              "3 backups, 2 locations, 1 type of media",
+              "3 copies of data, 2 different media, 1 offsite copy",
+              "3 days between backups, 2 verification steps, 1 primary copy",
+              "3 types of encryption, 2 passwords, 1 administrator"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 2,
+            question: "Which is NOT a characteristic of a strong password?",
+            options: [
+              "At least 12 characters long",
+              "Contains personal information",
+              "Mix of uppercase and lowercase letters",
+              "Includes numbers and symbols"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 3,
+            question: "What is the main advantage of using a passphrase?",
+            options: [
+              "Easier to type quickly",
+              "Shorter than traditional passwords",
+              "Easier to remember but hard to crack",
+              "Works on all systems without special characters"
+            ],
+            correctAnswer: 2
+          },
+          {
+            id: 4,
+            question: "What should you do immediately after accidentally deleting important files?",
+            options: [
+              "Continue using the device normally",
+              "Run disk cleanup utilities",
+              "Stop using the device immediately",
+              "Restart the computer"
+            ],
+            correctAnswer: 2
+          }
+        ]
+      }
+    },
+    {
+      id: 3,
+      title: "3.3. Who Owns Your Data?",
+      expanded: false,
+      topics: [
+        { 
+          id: 15, 
+          title: "3.3.1 Digital Ownership", 
+          completed: false, 
+          content: {
+            main: "Understanding data ownership in the digital age. Learn about your rights and responsibilities regarding personal data and digital content.",
+            sections: [
+              {
+                title: "The Illusion of Ownership",
+                content: "When you use digital services, you often license content rather than owning it. Read the terms carefully - you might be surprised by the rights you're granting to service providers."
+              },
+              {
+                title: "Personal Data Rights",
+                content: "Various regulations worldwide are recognizing individuals' rights over their personal data. Understanding these rights helps you make informed decisions about which services to use."
+              }
+            ]
+          }
+        },
+        { 
+          id: 16, 
+          title: "3.3.2 Terms of Service", 
+          completed: false, 
+          content: {
+            main: "How to read and understand Terms of Service agreements. Discover what rights you're giving away when you accept these agreements.",
+            sections: [
+              {
+                title: "Key Clauses to Identify",
+                content: "Look for data usage policies, content ownership terms, arbitration clauses, and automatic renewal provisions. These sections often contain the most important implications for your rights."
+              },
+              {
+                title: "Practical Reading Strategies",
+                content: "Use browser extensions that summarize ToS agreements, or focus on sections about data collection, third-party sharing, and content rights. Pay special attention to changes in terms over time."
+              }
+            ]
+          }
+        },
+        { 
+          id: 17, 
+          title: "3.3.3 Privacy Policies", 
+          completed: false, 
+          content: {
+            main: "Analyzing privacy policies and what they mean for your data. Learn how companies collect, use, and share your personal information.",
+            sections: [
+              {
+                title: "Data Collection Methods",
+                content: "Companies collect data through your direct input, automated tracking (cookies, pixels), third-party data brokers, and even inferential data based on your behavior and demographics."
+              },
+              {
+                title: "Opt-Out Options",
+                content: "Look for privacy controls within services that allow you to limit data collection and sharing. Many regulations require companies to provide these options, though they're often buried in settings."
+              }
+            ]
+          }
+        },
+        { 
+          id: 18, 
+          title: "3.3.4 Data Rights", 
+          completed: false, 
+          content: {
+            main: "Your legal rights regarding personal data under various regulations. Understanding GDPR, CCPA, and other data protection laws.",
+            sections: [
+              {
+                title: "Key Regulatory Frameworks",
+                content: "The GDPR (Europe) and CCPA (California) provide strong data rights including access, correction, deletion, and portability. Many companies extend these rights globally to simplify compliance."
+              },
+              {
+                title: "Exercising Your Rights",
+                content: "Most regulations require companies to provide clear methods for submitting data requests. Look for privacy portals or contact information specifically for data protection inquiries."
+              }
+            ]
+          }
+        },
+        { 
+          id: 19, 
+          title: "3.3.5 Third-Party Access", 
+          completed: false, 
+          content: {
+            main: "How third parties access and use your data. Learn about data brokers, analytics companies, and advertising networks.",
+            sections: [
+              {
+                title: "The Data Broker Ecosystem",
+                content: "Data brokers collect information from multiple sources to build detailed profiles used for marketing, risk assessment, and people search services. Many offer opt-out procedures, though they can be cumbersome."
+              },
+              {
+                title: "Limiting Third-Party Access",
+                content: "Use browser privacy settings to block third-party cookies, be selective about which apps you connect to services, and regularly review connected applications in your account settings."
+              }
+            ]
+          }
+        },
+        { 
+          id: 20, 
+          title: "3.3.6 Data Portability", 
+          completed: false, 
+          content: {
+            main: "Your right to transfer data between services. Understanding data portability and how to exercise this right.",
+            sections: [
+              {
+                title: "Portability Benefits",
+                content: "Data portability reduces lock-in effects, promotes competition, and gives you backup copies of your important information. It's particularly valuable for social media, email, and cloud storage services."
+              },
+              {
+                title: "Practical Implementation",
+                content: "Many services offer data export tools in their settings. Look for options to download your data in standardized formats that can be imported into alternative services."
+              }
+            ]
+          }
+        },
+        { 
+          id: 21, 
+          title: "3.3.7 Legal Considerations", 
+          completed: false, 
+          content: {
+            main: "Legal frameworks governing data ownership and privacy. Learn about compliance requirements and penalties for data breaches.",
+            sections: [
+              {
+                title: "Global Compliance Landscape",
+                content: "Companies operating internationally must comply with multiple regulatory frameworks. This complexity often leads to adoption of the strictest standards across all operations."
+              },
+              {
+                title: "Breach Notification Requirements",
+                content: "Most regulations require companies to notify affected individuals and regulators about data breaches within specific timeframes. Understanding these requirements helps you recognize legitimate breach notifications."
+              }
+            ]
+          }
+        }
+      ],
+      test: {
+        title: "Module 3.3 Assessment - Data Ownership",
+        questions: [
+          {
+            id: 1,
+            question: "Under GDPR, what rights do individuals have regarding their personal data?",
+            options: [
+              "Right to be forgotten",
+              "Right to data portability",
+              "Right to access",
+              "All of the above"
+            ],
+            correctAnswer: 3
+          },
+          {
+            id: 2,
+            question: "What should you look for in a Terms of Service agreement?",
+            options: [
+              "Only the length of the document",
+              "Data usage policies and content ownership",
+              "The company's stock price",
+              "The number of employees"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 3,
+            question: "What is data portability?",
+            options: [
+              "The ability to carry data on USB drives",
+              "The right to transfer data between services",
+              "Mobile data connectivity",
+              "Cloud storage accessibility"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 4,
+            question: "How can you limit third-party access to your data?",
+            options: [
+              "Block third-party cookies",
+              "Review connected applications",
+              "Use privacy settings",
+              "All of the above"
+            ],
+            correctAnswer: 3
+          }
+        ]
+      }
+    },
+    {
+      id: 4,
+      title: "3.4. Safeguarding Your Online Privacy",
+      expanded: false,
+      topics: [
+        { 
+          id: 22, 
+          title: "3.4.1 Online Tracking", 
+          completed: false, 
+          content: {
+            main: "How websites and advertisers track your online activity. Understanding cookies, pixels, and fingerprinting techniques.",
+            sections: [
+              {
+                title: "Tracking Technologies",
+                content: "Cookies store information about your visits, pixels track page views and conversions, while fingerprinting creates unique identifiers based on your device configuration and browser settings."
+              },
+              {
+                title: "Behavioral Advertising",
+                content: "Ad networks build detailed profiles of your interests and behaviors across websites to serve targeted advertisements. This tracking often happens without explicit consent."
+              }
+            ]
+          }
+        },
+        { 
+          id: 23, 
+          title: "3.4.2 Browser Privacy", 
+          completed: false, 
+          content: {
+            main: "Privacy features in modern browsers and how to use them. Learn about private browsing, tracking protection, and browser extensions.",
+            sections: [
+              {
+                title: "Private Browsing Modes",
+                content: "Incognito/private modes prevent storing browsing history and cookies, but don't make you anonymous to websites or your internet service provider."
+              },
+              {
+                title: "Privacy-Focused Browsers",
+                content: "Browsers like Brave and Firefox Focus prioritize privacy with built-in tracking protection and minimal data collection compared to mainstream alternatives."
+              }
+            ]
+          }
+        },
+        { 
+          id: 24, 
+          title: "3.4.3 VPN Usage", 
+          completed: false, 
+          content: {
+            main: "Virtual Private Networks and when to use them. Understanding VPN protocols, choosing a provider, and privacy considerations.",
+            sections: [
+              {
+                title: "How VPNs Work",
+                content: "VPNs encrypt your internet connection and route it through remote servers, hiding your IP address and location from websites and your ISP."
+              },
+              {
+                title: "Choosing a VPN Provider",
+                content: "Look for no-log policies, independent security audits, strong encryption standards, and transparent ownership. Free VPNs often monetize through data collection."
+              }
+            ]
+          }
+        },
+        { 
+          id: 25, 
+          title: "3.4.4 Cookie Management", 
+          completed: false, 
+          content: {
+            main: "Understanding and managing browser cookies effectively. Learn about first-party vs third-party cookies and cookie consent.",
+            sections: [
+              {
+                title: "Cookie Types",
+                content: "First-party cookies come from sites you visit directly and generally improve user experience. Third-party cookies come from other domains and are primarily used for tracking."
+              },
+              {
+                title: "Consent Management",
+                content: "GDPR and similar regulations require websites to obtain consent for non-essential cookies. Be selective about which cookies you accept, prioritizing functionality over tracking."
+              }
+            ]
+          }
+        },
+        { 
+          id: 26, 
+          title: "3.4.5 Privacy Tools", 
+          completed: false, 
+          content: {
+            main: "Essential tools and software for protecting online privacy. Discover password managers, encrypted messaging, and privacy-focused services.",
+            sections: [
+              {
+                title: "Encryption Tools",
+                content: "Use encrypted messaging apps like Signal, secure email providers with end-to-end encryption, and encrypted cloud storage for sensitive files."
+              },
+              {
+                title: "Privacy Enhancements",
+                content: "Browser extensions like uBlock Origin, Privacy Badger, and HTTPS Everywhere can significantly improve your privacy without compromising functionality."
+              }
+            ]
+          }
+        }
+      ],
+      test: {
+        title: "Module 3.4 Assessment - Online Privacy",
+        questions: [
+          {
+            id: 1,
+            question: "What is browser fingerprinting?",
+            options: [
+              "A type of malware",
+              "Creating unique identifiers based on device configuration",
+              "A password storage method",
+              "Website authentication process"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 2,
+            question: "What does a VPN primarily protect?",
+            options: [
+              "Against viruses",
+              "Your internet connection from local eavesdropping",
+              "Your social media accounts",
+              "Your computer from physical theft"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 3,
+            question: "What is the main difference between first-party and third-party cookies?",
+            options: [
+              "First-party are larger",
+              "Third-party come from different domains",
+              "First-party are more secure",
+              "There is no difference"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 4,
+            question: "Which browser feature prevents storing browsing history and cookies?",
+            options: [
+              "Bookmarks",
+              "Private browsing mode",
+              "Extensions",
+              "Developer tools"
+            ],
+            correctAnswer: 1
+          }
+        ]
+      }
+    },
+    {
+      id: 5,
+      title: "3.5. Discover Your Own Risky Online Behavior",
+      expanded: false,
+      topics: [
+        { 
+          id: 27, 
+          title: "3.5.1 Social Media Risks", 
+          completed: false, 
+          content: {
+            main: "Privacy risks associated with social media platforms. Learn about oversharing, social engineering, and protecting your digital reputation.",
+            sections: [
+              {
+                title: "Information Oversharing",
+                content: "Sharing vacation plans, location check-ins, personal milestones, and family information can provide attackers with ammunition for social engineering and physical security threats."
+              },
+              {
+                title: "Privacy Settings Audit",
+                content: "Regularly review and tighten social media privacy settings. Limit post visibility to friends only, disable location tagging, and review tagged posts before they appear on your timeline."
+              }
+            ]
+          }
+        },
+        { 
+          id: 28, 
+          title: "3.5.2 Phishing Awareness", 
+          completed: false, 
+          content: {
+            main: "Recognizing and avoiding phishing attacks. Understanding common tactics used by cybercriminals to steal credentials and data.",
+            sections: [
+              {
+                title: "Phishing Red Flags",
+                content: "Urgent language, generic greetings, suspicious sender addresses, poor grammar, and requests for sensitive information are common indicators of phishing attempts."
+              },
+              {
+                title: "Verification Practices",
+                content: "Always verify suspicious messages through alternative channels. Contact the organization directly using official contact information, not links or phone numbers provided in the message."
+              }
+            ]
+          }
+        },
+        { 
+          id: 29, 
+          title: "3.5.3 Digital Footprint", 
+          completed: false, 
+          content: {
+            main: "Your digital footprint and its long-term implications. Learn how to audit and minimize your online presence.",
+            sections: [
+              {
+                title: "Footprint Assessment",
+                content: "Regularly search for your name, email addresses, and usernames across search engines and social media to understand what information is publicly available about you."
+              },
+              {
+                title: "Content Cleanup",
+                content: "Remove or make private old social media posts, delete unused accounts, and request data removal from people search sites to reduce your digital footprint."
+              }
+            ]
+          }
+        },
+        { 
+          id: 30, 
+          title: "3.5.4 Personal Information Sharing", 
+          completed: false, 
+          content: {
+            main: "Risks of sharing personal information online. Understanding what information should remain private and how to protect it.",
+            sections: [
+              {
+                title: "Sensitive Information Categories",
+                content: "Protect government IDs, financial information, medical records, home address, and anything that could be used for identity theft or social engineering attacks."
+              },
+              {
+                title: "Sharing Best Practices",
+                content: "Think before sharing, consider the audience and platform, use encrypted channels for sensitive information, and regularly review what you've shared."
+              }
+            ]
+          }
+        },
+        { 
+          id: 31, 
+          title: "3.5.5 Risk Assessment", 
+          completed: false, 
+          content: {
+            main: "Conducting a personal cybersecurity risk assessment. Learn to identify your vulnerabilities and create an action plan.",
+            sections: [
+              {
+                title: "Asset Identification",
+                content: "Identify what needs protection: personal data, financial information, devices, accounts, and digital assets. Prioritize based on sensitivity and impact of loss."
+              },
+              {
+                title: "Threat Analysis",
+                content: "Consider potential threats: data breaches, device theft, phishing, social engineering, and consider your specific risk factors based on your online behavior and digital presence."
+              }
+            ]
+          }
+        },
+        { 
+          id: 32, 
+          title: "3.5.6 Safe Browsing Habits", 
+          completed: false, 
+          content: {
+            main: "Developing secure online habits and behaviors. Best practices for safer internet usage and avoiding common security pitfalls.",
+            sections: [
+              {
+                title: "URL Verification",
+                content: "Always check URLs before clicking, look for HTTPS encryption, and beware of lookalike domains that mimic legitimate sites with slight spelling variations."
+              },
+              {
+                title: "Download Caution",
+                content: "Only download software from official sources, avoid pirated content, scan downloads with antivirus software, and keep your system and applications updated."
+              }
+            ]
+          }
+        }
+      ],
+      test: {
+        title: "Module 3.5 Assessment - Risky Online Behavior",
+        questions: [
+          {
+            id: 1,
+            question: "What is a common red flag in phishing emails?",
+            options: [
+              "Professional branding",
+              "Urgent action required",
+              "Clear sender information",
+              "Proper grammar and spelling"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 2,
+            question: "What should you regularly do to manage your digital footprint?",
+            options: [
+              "Share more personal information",
+              "Search for yourself online",
+              "Use the same password everywhere",
+              "Ignore privacy settings"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 3,
+            question: "Which personal information should you avoid sharing online?",
+            options: [
+              "Your favorite color",
+              "Government ID numbers",
+              "Hobbies and interests",
+              "Movie preferences"
+            ],
+            correctAnswer: 1
+          },
+          {
+            id: 4,
+            question: "What is the first step in personal cybersecurity risk assessment?",
+            options: [
+              "Buy expensive security software",
+              "Identify what needs protection",
+              "Change all passwords immediately",
+              "Delete all social media accounts"
+            ],
+            correctAnswer: 1
+          }
+        ]
+      }
+    }
+  ]);
+
+  const [selectedTopic, setSelectedTopic] = useState(null);
+  const [contentScrolled, setContentScrolled] = useState(false);
+  const [activeModuleTest, setActiveModuleTest] = useState(null);
+  const [testAnswers, setTestAnswers] = useState({});
+  const [testSubmitted, setTestSubmitted] = useState({});
+  const [testScores, setTestScores] = useState({});
+
+  // Initialize dark mode
+  useEffect(() => {
+    localStorage.setItem('darkMode', JSON.stringify(darkMode));
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  const toggleModule = (moduleId) => {
+    setModules(modules.map(module => 
+      module.id === moduleId 
+        ? { ...module, expanded: !module.expanded }
+        : module
+    ));
+  };
+
+  const toggleTopicCompletion = (moduleId, topicId) => {
+    setModules(modules.map(module => 
+      module.id === moduleId 
+        ? {
+            ...module,
+            topics: module.topics.map(topic =>
+              topic.id === topicId
+                ? { ...topic, completed: !topic.completed }
+                : topic
+            )
+          }
+        : module
+    ));
+  };
+
+  const handleTopicClick = (moduleId, topicId) => {
+    setSelectedTopic(topicId);
+    setActiveModuleTest(null);
+    setContentScrolled(false);
+  };
+
+  const handleModuleTestClick = (moduleId) => {
+    setActiveModuleTest(moduleId);
+    setSelectedTopic(null);
+    if (!testAnswers[moduleId]) {
+      setTestAnswers(prev => ({
+        ...prev,
+        [moduleId]: {}
+      }));
+    }
+  };
+
+  const handleTestAnswer = (moduleId, questionId, answerIndex) => {
+    setTestAnswers(prev => ({
+      ...prev,
+      [moduleId]: {
+        ...prev[moduleId],
+        [questionId]: answerIndex
+      }
+    }));
+  };
+
+  const submitTest = (moduleId) => {
+    const module = modules.find(m => m.id === moduleId);
+    const userAnswers = testAnswers[moduleId] || {};
+    let correct = 0;
+    
+    module.test.questions.forEach(question => {
+      if (userAnswers[question.id] === question.correctAnswer) {
+        correct++;
+      }
+    });
+
+    const score = Math.round((correct / module.test.questions.length) * 100);
+    setTestScores(prev => ({
+      ...prev,
+      [moduleId]: score
+    }));
+    setTestSubmitted(prev => ({
+      ...prev,
+      [moduleId]: true
+    }));
+
+    if (score === 100) {
+      setModules(modules.map(module => 
+        module.id === moduleId 
+          ? {
+              ...module,
+              topics: module.topics.map(topic => ({ ...topic, completed: true }))
+            }
+          : module
+      ));
+    }
+  };
+
+  const retakeTest = (moduleId) => {
+    setTestAnswers(prev => ({
+      ...prev,
+      [moduleId]: {}
+    }));
+    setTestSubmitted(prev => ({
+      ...prev,
+      [moduleId]: false
+    }));
+    setTestScores(prev => ({
+      ...prev,
+      [moduleId]: null
+    }));
+  };
+
+  const getSelectedTopicData = () => {
+    for (let module of modules) {
+      const topic = module.topics.find(t => t.id === selectedTopic);
+      if (topic) return topic;
+    }
+    return null;
+  };
+
+  const handleScroll = (e) => {
+    const element = e.target;
+    const scrollPercentage = (element.scrollTop / (element.scrollHeight - element.clientHeight)) * 100;
+    
+    if (scrollPercentage >= 90 && !contentScrolled && selectedTopic) {
+      setContentScrolled(true);
+      const moduleId = modules.find(m => m.topics.some(t => t.id === selectedTopic))?.id;
+      if (moduleId) {
+        toggleTopicCompletion(moduleId, selectedTopic);
+      }
+    }
+  };
+
+  const calculateModuleProgress = (topics) => {
+    const completed = topics.filter(t => t.completed).length;
+    const total = topics.length;
+    return Math.round((completed / total) * 100);
+  };
+
+  const renderTopicContent = (topicData) => {
+    if (!topicData || !topicData.content) return null;
+
+    return (
+      <div className="space-y-6">
+        <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900 dark:to-blue-900 rounded-lg border border-blue-200 dark:border-blue-700 p-6">
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-3">
+            {topicData.title}
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 mb-4 text-lg">
+            {topicData.content.main}
+          </p>
+        </div>
+
+        <div className="prose max-w-none dark:prose-invert">
+          {topicData.content.sections && topicData.content.sections.map((section, index) => (
+            <div key={index} className="mb-6">
+              <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-3">
+                {section.title}
+              </h3>
+              <p className="text-gray-700 dark:text-gray-300 mb-4">
+                {section.content}
+              </p>
+            </div>
+          ))}
+
+          <div className="bg-yellow-50 dark:bg-yellow-900 border-l-4 border-yellow-500 dark:border-yellow-600 p-4 rounded mt-6">
+            <h4 className="font-semibold text-yellow-900 dark:text-yellow-100 mb-2">Key Takeaway</h4>
+            <p className="text-yellow-800 dark:text-yellow-200 text-sm">
+              This topic emphasizes practical applications of cybersecurity principles. 
+              Consider how you can implement these concepts in your daily digital life.
+            </p>
+          </div>
+
+          <div className="bg-green-50 dark:bg-green-900 border-l-4 border-green-500 dark:border-green-600 p-6 rounded mt-6">
+            <h3 className="font-semibold text-green-900 dark:text-green-100 mb-2">🎉 You've reached the end!</h3>
+            <p className="text-green-800 dark:text-green-200">
+              Excellent work reading through all the content! This topic will be automatically marked as complete with a green checkmark.
+            </p>
+          </div>
+
+          <div className="h-20"></div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderTest = (module) => {
+    const moduleTest = module.test;
+    const userAnswers = testAnswers[module.id] || {};
+    const submitted = testSubmitted[module.id];
+    const score = testScores[module.id];
+
+    return (
+      <div className="space-y-6">
+        <div className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900 dark:to-indigo-900 rounded-lg border border-purple-200 dark:border-purple-700 p-6">
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-3">
+            {moduleTest.title}
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 mb-4">
+            Test your knowledge of {module.title}. Answer all questions to complete the assessment.
+            {!submitted && (
+              <span className="block mt-2 text-sm font-semibold">
+                Questions: {moduleTest.questions.length} | Passing Score: 80%
+              </span>
+            )}
+          </p>
+          {submitted && (
+            <div className={`p-4 rounded-lg ${
+              score >= 80 
+                ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200' 
+                : 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200'
+            }`}>
+              <p className="font-semibold">
+                Your score: {score}% {score >= 80 ? '🎉' : '💪'}
+              </p>
+              <p className="text-sm mt-1">
+                {score >= 80 
+                  ? 'Excellent! You have successfully completed this module.' 
+                  : 'Keep studying and try again to improve your score.'}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-6">
+          {moduleTest.questions.map((question, index) => (
+            <div key={question.id} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                {index + 1}. {question.question}
+              </h3>
+              <div className="space-y-3">
+                {question.options.map((option, optionIndex) => {
+                  const isSelected = userAnswers[question.id] === optionIndex;
+                  const isCorrect = optionIndex === question.correctAnswer;
+                  const showResults = submitted;
+
+                  let optionStyle = "p-3 rounded-lg border-2 cursor-pointer transition-all ";
+                  
+                  if (showResults) {
+                    if (isCorrect) {
+                      optionStyle += "bg-green-100 dark:bg-green-900 border-green-500 dark:border-green-600 text-green-800 dark:text-green-200";
+                    } else if (isSelected && !isCorrect) {
+                      optionStyle += "bg-red-100 dark:bg-red-900 border-red-500 dark:border-red-600 text-red-800 dark:text-red-200";
+                    } else {
+                      optionStyle += "bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300";
+                    }
+                  } else {
+                    optionStyle += isSelected 
+                      ? "bg-blue-50 dark:bg-blue-900 border-blue-500 dark:border-blue-600 text-blue-800 dark:text-blue-200" 
+                      : "bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-gray-500";
+                  }
+
+                  return (
+                    <div
+                      key={optionIndex}
+                      className={optionStyle}
+                      onClick={() => !submitted && handleTestAnswer(module.id, question.id, optionIndex)}
+                    >
+                      <div className="flex items-center">
+                        <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
+                          showResults 
+                            ? isCorrect 
+                              ? 'bg-green-500 border-green-500' 
+                              : isSelected 
+                                ? 'bg-red-500 border-red-500' 
+                                : 'border-gray-400'
+                            : isSelected 
+                              ? 'bg-blue-500 border-blue-500' 
+                              : 'border-gray-400'
+                        }`}></div>
+                        {option}
+                        {showResults && isCorrect && (
+                          <Check className="w-4 h-4 ml-2 text-green-600 dark:text-green-400" />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {!submitted ? (
+          <div className="flex justify-center">
+            <button
+              onClick={() => submitTest(module.id)}
+              disabled={Object.keys(userAnswers).length !== moduleTest.questions.length}
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg font-semibold transition-colors"
+            >
+              Submit Test ({Object.keys(userAnswers).length}/{moduleTest.questions.length})
+            </button>
+          </div>
+        ) : (
+          <div className="flex justify-center gap-4">
+            <button
+              onClick={() => retakeTest(module.id)}
+              className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors"
+            >
+              Retake Test
+            </button>
+            <button
+              onClick={() => setActiveModuleTest(null)}
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors"
+            >
+              Back to Topics
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="flex h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
+      {/* Sidebar */}
+      <div className="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 overflow-y-auto">
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-lg font-semibold text-gray-800 dark:text-white">Cybersecurity Course</h2>
+            </div>
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+            >
+              {darkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5 text-gray-600" />}
+            </button>
+          </div>
+        </div>
+
+        <div className="p-2">
+          {modules.map(module => {
+            const progress = calculateModuleProgress(module.topics);
+            return (
+              <div key={module.id} className="mb-2">
+                {/* Module Header */}
+                <div
+                  onClick={() => toggleModule(module.id)}
+                  className={`flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors ${
+                    progress === 100 
+                      ? 'bg-green-50 hover:bg-green-100 dark:bg-green-900 dark:hover:bg-green-800' 
+                      : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 flex-1">
+                    {module.expanded ? (
+                      <ChevronDown className={`w-4 h-4 ${progress === 100 ? 'text-green-600 dark:text-green-400' : 'text-gray-500 dark:text-gray-400'}`} />
+                    ) : (
+                      <ChevronRight className={`w-4 h-4 ${progress === 100 ? 'text-green-600 dark:text-green-400' : 'text-gray-500 dark:text-gray-400'}`} />
+                    )}
+                    <span className={`text-sm font-medium flex-1 ${
+                      progress === 100 
+                        ? 'text-green-700 dark:text-green-300' 
+                        : 'text-gray-700 dark:text-gray-300'
+                    }`}>
+                      {module.title}
+                    </span>
+                    {progress === 100 && (
+                      <Check className="w-5 h-5 text-green-600 dark:text-green-400" />
+                    )}
+                  </div>
+                  <span className={`text-xs font-semibold px-2 py-1 rounded ${
+                    progress === 100 
+                      ? 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-800' 
+                      : 'text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-900'
+                  }`}>
+                    {progress}%
+                  </span>
+                </div>
+
+                {/* Topics */}
+                {module.expanded && (
+                  <div className="ml-6 mt-1">
+                    {module.topics.map(topic => (
+                      <div
+                        key={topic.id}
+                        onClick={() => handleTopicClick(module.id, topic.id)}
+                        className={`flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-all ${
+                          selectedTopic === topic.id
+                            ? 'bg-blue-50 border-l-2 border-blue-500 dark:bg-blue-900 dark:border-blue-400'
+                            : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                        }`}
+                      >
+                        <div
+                          className={`flex-shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                            topic.completed
+                              ? 'bg-green-500 border-green-500'
+                              : 'border-gray-300 dark:border-gray-600'
+                          }`}
+                        >
+                          {topic.completed && (
+                            <Check className="w-3 h-3 text-white" />
+                          )}
+                        </div>
+                        <span
+                          className={`text-sm ${
+                            topic.completed
+                              ? 'text-green-700 dark:text-green-300 font-medium'
+                              : 'text-gray-600 dark:text-gray-400'
+                          }`}
+                        >
+                          {topic.title}
+                        </span>
+                      </div>
+                    ))}
+                    
+                    {/* Test Button */}
+                    <div
+                      onClick={() => handleModuleTestClick(module.id)}
+                      className={`flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-all mt-2 ${
+                        activeModuleTest === module.id
+                          ? 'bg-purple-50 border-l-2 border-purple-500 dark:bg-purple-900 dark:border-purple-400'
+                          : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                      }`}
+                    >
+                      <div className="flex-shrink-0 w-5 h-5 rounded border-2 border-purple-500 dark:border-purple-400 flex items-center justify-center">
+                        <BookOpen className="w-3 h-3 text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <span className="text-sm text-purple-700 dark:text-purple-300 font-medium">
+                        Take Assessment Test
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Progress Bar */}
+                {module.expanded && (
+                  <div className="ml-6 mt-2 mb-3">
+                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                      <div
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          progress === 100 ? 'bg-green-600' : 'bg-blue-600'
+                        }`}
+                        style={{ width: `${progress}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div className="flex-1 overflow-y-auto" onScroll={handleScroll}>
+        <div className="p-8">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm dark:shadow-gray-900 p-8">
+              <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                Introduction to Cybersecurity
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                {activeModuleTest 
+                  ? "Test your knowledge with these assessment questions." 
+                  : "Click on any topic in the sidebar to view its content. Scroll down to the bottom to automatically mark it as complete!"}
+              </p>
+              
+              {!activeModuleTest && !selectedTopic && (
+                <div className="bg-blue-50 dark:bg-blue-900 border-l-4 border-blue-500 dark:border-blue-400 p-4 rounded mb-6">
+                  <h3 className="font-semibold text-blue-900 dark:text-blue-100 mb-2">How to use:</h3>
+                  <ul className="text-blue-800 dark:text-blue-200 text-sm space-y-1">
+                    <li>• Click on a module title to expand/collapse topics</li>
+                    <li>• Click on any topic to view its content</li>
+                    <li>• Scroll down to read all the content</li>
+                    <li>• When you reach the bottom, topic automatically marks as complete</li>
+                    <li>• Take assessment tests at the end of each module</li>
+                    <li>• Toggle dark/light mode using the moon/sun icon</li>
+                  </ul>
+                </div>
+              )}
+
+              {activeModuleTest ? (
+                (() => {
+                  const module = modules.find(m => m.id === activeModuleTest);
+                  return module ? renderTest(module) : null;
+                })()
+              ) : selectedTopic ? (
+                renderTopicContent(getSelectedTopicData())
+              ) : (
+                <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+                  <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-400 dark:text-gray-500" />
+                  <p className="text-lg">Select a topic from the sidebar to begin learning</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CourseSidebar;
